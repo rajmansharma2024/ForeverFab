@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ForeverFab — Night Elixir</title>
+<meta name="description" content="ForeverFab Night Elixir — an advanced night repair cream formulated to work with skin's natural overnight cycle." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --bark:        #17110D;   /* near-black walnut, from the product photography backdrop */
+    --bark-soft:    #241A13;
+    --plum:        #3D1730;   /* deep aubergine — the wordmark color */
+    --bone:        #F5F0E6;   /* warm ivory — main light ground */
+    --bone-dim:    #EAE2D3;
+    --stone:       #C7BEAF;   /* the jar's own stone-grey */
+    --stone-dim:   #DAD3C6;
+    --silver:      #B7B9BC;   /* the lid's brushed metal */
+    --ember:       #8B5A3C;   /* muted burnt sienna — the one warm accent, used sparingly */
+    --ink:         #201812;
+
+    --display: 'Fraunces', serif;
+    --body: 'Manrope', sans-serif;
+
+    --container: 1180px;
+    --edge: clamp(24px, 5vw, 72px);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  .wrap{ max-width: var(--container); margin:0 auto; padding-inline: var(--edge); }
+  .eyebrow{
+    font-family: var(--body);
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color: var(--ember);
+  }
+  h1,h2,h3{ font-family: var(--display); font-weight:500; letter-spacing:-0.01em; }
+  em{ font-style:italic; font-weight:500; color: var(--ember); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding: 22px var(--edge);
+    display:flex; align-items:center; justify-content:space-between;
+    transition: background 0.4s ease, padding 0.4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background: rgba(245,240,230,0.92);
+    backdrop-filter: blur(10px);
+    padding: 14px var(--edge);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo svg{ width:30px; height:30px; flex-shrink:0; }
+  .logo-text{ display:flex; flex-direction:column; line-height:1; }
+  .logo-text .name{
+    font-family: var(--display); font-weight:600; font-size:1.28rem; letter-spacing:0.01em;
+    color: var(--bone);
+    transition: color .4s ease;
+  }
+  header.scrolled .logo-text .name{ color: var(--plum); }
+  .logo-text .tag{
+    font-family: var(--body); font-size:0.58rem; letter-spacing:0.32em; text-transform:uppercase;
+    color: var(--silver); margin-top:3px;
+    transition: color .4s ease;
+  }
+  header.scrolled .logo-text .tag{ color: var(--ember); }
+  .logo svg .moon{ fill: var(--bone); transition: fill .4s ease; }
+  header.scrolled .logo svg .moon{ fill: var(--plum); }
+
+  nav{ display:flex; align-items:center; gap: 40px; }
+  nav ul{ display:flex; gap:32px; }
+  nav a{
+    font-size:0.85rem; font-weight:600; color: var(--bone); opacity:0.85;
+    position:relative; transition: opacity .3s, color .4s;
+  }
+  header.scrolled nav a{ color: var(--ink); }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background: var(--ember);
+    transition: width .3s ease;
+  }
+  nav a:hover{ opacity:1; }
+  nav a:hover::after{ width:100%; }
+  .nav-cta{
+    padding:10px 22px; border-radius:999px; background: var(--ember); color: var(--bone) !important;
+    font-size:0.8rem; font-weight:700; letter-spacing:0.02em;
+    transition: transform .25s ease, background .3s ease;
+  }
+  .nav-cta::after{ display:none; }
+  .nav-cta:hover{ transform: translateY(-2px); background:#764a30; }
+  .nav-toggle{ display:none; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height: 100vh;
+    background: radial-gradient(120% 90% at 78% 25%, #2b2018 0%, var(--bark) 55%, var(--bark) 100%);
+    color: var(--bone);
+    display:flex; align-items:center;
+    padding: 140px var(--edge) 90px;
+    overflow:hidden;
+  }
+  .hero::before{ /* fine grain, echoes the bark texture from the reference photography */
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .moon-glow{
+    position:absolute; top:14%; right:8%;
+    width:min(46vw, 620px); height:min(46vw, 620px);
+    border-radius:50%;
+    background: radial-gradient(circle at 40% 40%, rgba(199,190,175,0.20), rgba(199,190,175,0.03) 60%, transparent 72%);
+    animation: breathe 7s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes breathe{
+    0%,100%{ transform: scale(1); opacity:0.7; }
+    50%{ transform: scale(1.08); opacity:1; }
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    width:100%; max-width:var(--container); margin:0 auto;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  .hero-copy .eyebrow{ color: var(--stone); }
+  .hero-copy h1{
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    line-height:1.06;
+    margin: 18px 0 26px;
+    color: var(--bone);
+    max-width: 12ch;
+  }
+  .hero-copy p{
+    font-size:1.06rem; color: rgba(245,240,230,0.72); max-width: 46ch; margin-bottom: 36px;
+  }
+  .hero-actions{ display:flex; gap:18px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 15px 30px; border-radius:999px;
+    font-size:0.86rem; font-weight:700; letter-spacing:0.01em;
+    transition: transform .25s ease, background .3s ease, border-color .3s ease;
+    cursor:pointer; border:1px solid transparent;
+  }
+  .btn-solid{ background: var(--ember); color: var(--bone); }
+  .btn-solid:hover{ transform: translateY(-2px); background:#764a30; }
+  .btn-ghost{ border-color: rgba(245,240,230,0.35); color: var(--bone); }
+  .btn-ghost:hover{ border-color: var(--bone); transform: translateY(-2px); }
+
+  .hero-visual{ position:relative; display:flex; justify-content:center; }
+  .hero-logo{ width:100%; max-width:420px; animation: breathe 7s ease-in-out infinite; }
+  .hero-logo svg{ width:100%; height:auto; display:block; }
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color: rgba(245,240,230,0.5); font-size:0.68rem; letter-spacing:0.24em; text-transform:uppercase;
+    z-index:2;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background: linear-gradient(rgba(245,240,230,0.6), transparent); animation: drop 2s ease-in-out infinite; }
+  @keyframes drop{ 0%{ transform:scaleY(0); transform-origin:top; } 50%{ transform:scaleY(1); transform-origin:top; } 51%{ transform-origin:bottom; } 100%{ transform:scaleY(0); transform-origin:bottom; } }
+
+  /* ============ SECTION HEADS ============ */
+  section{ padding: 120px var(--edge); }
+  .section-head{ max-width: 640px; margin-bottom: 64px; }
+  .section-head .eyebrow{ margin-bottom:16px; display:block; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.4vw, 2.7rem); color: var(--plum); line-height:1.12; }
+  .section-head p{ margin-top:18px; color:#4a4038; font-size:1.02rem; max-width:52ch; }
+
+  /* ============ RITUAL ============ */
+  .ritual{ background: var(--bone); }
+  .ritual-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: rgba(61,23,48,0.14);
+    border-radius: 20px; overflow:hidden;
+  }
+  .step{
+    background: var(--bone); padding: 44px 36px; position:relative;
+    transition: background .35s ease;
+  }
+  .step:hover{ background: var(--bone-dim); }
+  .step .num{
+    font-family: var(--display); font-style:italic; font-size:2.4rem; color: var(--stone);
+    display:block; margin-bottom: 22px;
+  }
+  .step h3{ font-size:1.3rem; color: var(--plum); margin-bottom:12px; font-weight:500; }
+  .step p{ color:#5a4f45; font-size:0.95rem; }
+
+  /* ============ PILLARS ============ */
+  .pillars{ background: var(--plum); color: var(--bone); position:relative; }
+  .pillars .section-head h2{ color: var(--bone); }
+  .pillars .section-head p{ color: rgba(245,240,230,0.68); }
+  .pillars .eyebrow{ color: var(--stone); }
+  .pillar-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .pillar{
+    border: 1px solid rgba(245,240,230,0.16);
+    border-radius: 18px; padding: 40px 30px;
+    transition: border-color .3s ease, transform .3s ease;
+  }
+  .pillar:hover{ border-color: rgba(245,240,230,0.4); transform: translateY(-4px); }
+  .pillar .mark{ width:38px; height:38px; margin-bottom: 26px; }
+  .pillar .mark svg{ width:100%; height:100%; }
+  .pillar h3{ font-size:1.18rem; font-weight:500; margin-bottom:12px; }
+  .pillar p{ color: rgba(245,240,230,0.66); font-size:0.94rem; }
+
+  /* ============ ABOUT ============ */
+  .about{ background: var(--bone); }
+  .about-grid{ display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items:center; }
+  .about-mark{ position:relative; display:flex; justify-content:center; }
+  .about-mark svg{ width:100%; height:auto; max-width: 340px; }
+  .about-copy .eyebrow{ margin-bottom:16px; display:block; }
+  .about-copy h2{ font-size: clamp(1.9rem, 3.2vw, 2.5rem); color: var(--plum); margin-bottom: 22px; line-height:1.15; }
+  .about-copy p{ color:#4a4038; margin-bottom:18px; max-width:56ch; }
+  .about-stats{ display:flex; gap:48px; margin-top:36px; }
+  .about-stats div strong{ font-family: var(--display); font-size:1.7rem; color: var(--ember); display:block; }
+  .about-stats div span{ font-size:0.78rem; color:#6b6055; letter-spacing:0.04em; }
+  .founder-line{
+    margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(61,23,48,0.14);
+    font-family: var(--display); font-style: italic; font-size: 1.05rem; color: var(--plum);
+  }
+  .founder-line span{ font-family: var(--body); font-style:normal; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#6b6055; margin-left:8px; }
+
+  /* ============ CONTACT / FOOTER ============ */
+  .contact{
+    background: var(--bark); color: var(--bone);
+    padding: 110px var(--edge) 0;
+  }
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:80px; padding-bottom: 90px; border-bottom:1px solid rgba(245,240,230,0.12); }
+  .contact-info .eyebrow{ color: var(--stone); margin-bottom:16px; display:block; }
+  .contact-info h2{ font-size: clamp(1.9rem, 3.2vw, 2.5rem); margin-bottom:22px; line-height:1.15; }
+  .contact-info p{ color: rgba(245,240,230,0.65); max-width:44ch; margin-bottom:34px; }
+  .contact-list{ display:flex; flex-direction:column; gap:20px; }
+  .contact-list li{ display:flex; gap:16px; align-items:flex-start; font-size:0.96rem; }
+  .contact-list .ci-label{ color: var(--stone); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; min-width:88px; padding-top:3px; }
+  .contact-list a{ color: var(--bone); border-bottom:1px solid rgba(245,240,230,0.28); transition: border-color .3s; }
+  .contact-list a:hover{ border-color: var(--ember); }
+  .socials{ display:flex; gap:14px; margin-top:36px; }
+  .socials a{
+    width:40px; height:40px; border-radius:50%; border:1px solid rgba(245,240,230,0.25);
+    display:flex; align-items:center; justify-content:center; transition: border-color .3s, background .3s;
+  }
+  .socials a:hover{ background: var(--ember); border-color: var(--ember); }
+  .socials svg{ width:16px; height:16px; fill: var(--bone); }
+
+  form{ display:flex; flex-direction:column; gap:20px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{ font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color: var(--stone); }
+  .field input, .field textarea{
+    background:transparent; border:none; border-bottom:1px solid rgba(245,240,230,0.28);
+    color: var(--bone); font-family:var(--body); font-size:1rem; padding: 10px 2px;
+    transition: border-color .3s;
+  }
+  .field input::placeholder, .field textarea::placeholder{ color: rgba(245,240,230,0.32); }
+  .field input:focus, .field textarea:focus{ outline:none; border-color: var(--ember); }
+  .field textarea{ resize: vertical; min-height:90px; }
+  form .btn-solid{ align-self:flex-start; margin-top:6px; border:none; }
+  .form-note{ font-size:0.78rem; color: rgba(245,240,230,0.4); margin-top:-4px; }
+
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 30px 0 34px; flex-wrap:wrap; gap:16px;
+    font-size:0.8rem; color: rgba(245,240,230,0.45);
+  }
+  .foot-bottom .logo-text .name{ color: var(--bone); }
+  .foot-links{ display:flex; gap:24px; }
+  .foot-links a{ color: rgba(245,240,230,0.5); transition: color .3s; }
+  .foot-links a:hover{ color: var(--bone); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px){
+    nav ul{ display:none; }
+    .nav-toggle{ display:block; background:none; border:none; color:var(--bone); font-size:1.4rem; cursor:pointer; }
+    header.scrolled .nav-toggle{ color: var(--plum); }
+    .hero-grid{ grid-template-columns:1fr; text-align:left; }
+    .hero-visual{ order:-1; max-width:320px; margin: 0 auto 20px; }
+    .ritual-grid, .pillar-grid{ grid-template-columns:1fr; }
+    .about-grid, .contact-grid{ grid-template-columns:1fr; gap:48px; }
+    .about-mark{ order:-1; max-width:360px; margin:0 auto; }
+    section{ padding: 84px var(--edge); }
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 2px solid var(--ember); outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header id="site-header">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="moon" d="M23 4C15.8 5.6 10.5 12 10.5 19.7c0 8.9 7.2 16.1 16.1 16.1 3 0 5.8-.8 8.2-2.3-2.4 1-5 1.5-7.7 1.5-11 0-19.9-8.9-19.9-19.9C7.2 9.2 13.7 2.6 22 1.2c.4 0 .7.5.5.9-.1.6 0 1.3.5 1.9z"/>
+      </svg>
+      <span class="logo-text">
+        <span class="name">ForeverFab</span>
+        <span class="tag">We Care</span>
+      </span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#ritual">The Ritual</a></li>
+        <li><a href="#pillars">Ingredients</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="moon-glow" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Night Elixir — Advanced Night Repair Care</span>
+        <h1>Your skin does its best repair work while you <em>sleep</em>.</h1>
+        <p>Night Elixir is a firming, anti-aging cream built around one idea: work with skin's natural overnight cycle instead of against it. No parabens. No sulphates. Just quiet, consistent results by morning.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-solid">Get Night Elixir</a>
+          <a href="#ritual" class="btn btn-ghost">See the ritual</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-logo">
+          <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForeverFab — We Care">
+            <circle cx="210" cy="210" r="204" stroke="#C7BEAF" stroke-width="1" opacity="0.55"/>
+            <circle cx="210" cy="210" r="176" stroke="#C7BEAF" stroke-width="0.6" opacity="0.35"/>
+            <path d="M244 96c-52 9-92 55-92 110 0 61 50 111 111 111 30 0 57-11 77-30-21 10-45 15-70 15-73 0-133-60-133-133 0-51 27-96 68-120 4-2 8 2 7 6-2 6 0 13 6 18 7 6 17 10 26 23z" fill="#F5F0E6"/>
+            <text x="210" y="240" text-anchor="middle" font-family="Fraunces, serif" font-size="52" font-weight="600" fill="#F5F0E6" letter-spacing="1">ForeverFab</text>
+            <text x="210" y="270" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" letter-spacing="7" fill="#C7BEAF">WE CARE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- ============ RITUAL ============ -->
+  <section class="ritual" id="ritual">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Nightly Ritual</span>
+        <h2>Three steps, then let it work.</h2>
+        <p>Night Elixir isn't a quick fix — it's formulated to work through skin's repair cycle over hours, not minutes. The ritual is deliberately simple.</p>
+      </div>
+      <div class="ritual-grid">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Cleanse</h3>
+          <p>Warm water and a gentle cleanser to lift the day off. Pat — don't rub — skin dry.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Apply</h3>
+          <p>A pearl-sized amount, warmed between fingertips and worked upward from neck to brow.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Rest</h3>
+          <p>Let Night Elixir move through skin's natural repair cycle while you sleep. Wake, and repeat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PILLARS ============ -->
+  <section class="pillars" id="pillars">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What's Inside — And What Isn't</span>
+        <h2>Formulated with intent, not shortcuts.</h2>
+      </div>
+      <div class="pillar-grid">
+        <div class="pillar">
+          <div class="mark">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="#F5F0E6" stroke-width="1.2" opacity="0.5"/><path d="M12 21l5.5 5.5L28 15" stroke="#8B5A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Night Care Formula</h3>
+          <p>Built specifically for overnight use, timed to skin's natural repair rhythm rather than a one-size-fits-all cream.</p>
+        </div>
+        <div class="pillar">
+          <div class="mark">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="#F5F0E6" stroke-width="1.2" opacity="0.5"/><path d="M13 13l14 14M27 13L13 27" stroke="#8B5A3C" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>No Parabens</h3>
+          <p>Formulated without paraben preservatives, so what sits on your skin overnight is exactly what we intended — nothing more.</p>
+        </div>
+        <div class="pillar">
+          <div class="mark">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" stroke="#F5F0E6" stroke-width="1.2" opacity="0.5"/><path d="M13 13l14 14M27 13L13 27" stroke="#8B5A3C" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>No Sulphates</h3>
+          <p>Free of harsh sulphate cleansing agents, so the formula stays gentle enough for nightly, long-term use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-mark">
+        <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForeverFab crescent and botanical mark">
+          <circle cx="160" cy="160" r="156" stroke="#C7BEAF" stroke-width="1"/>
+          <circle cx="160" cy="160" r="132" stroke="#C7BEAF" stroke-width="0.6" opacity="0.6"/>
+          <path d="M186 66c-42 7-74 44-74 88 0 49 40 89 89 89 24 0 46-9 62-24-17 8-36 12-56 12-59 0-107-48-107-107 0-41 22-77 55-96 3-2 7 1 6 5-2 5 0 11 5 15 6 5 14 8 20 18z" fill="#3D1730"/>
+          <g stroke="#8B5A3C" stroke-width="1.4" stroke-linecap="round" fill="none">
+            <path d="M100 235c8-26 30-42 56-44"/>
+            <path d="M118 213c4-10 13-17 24-19"/>
+            <path d="M100 235c-4-12-2-25 6-35"/>
+          </g>
+          <circle cx="100" cy="235" r="4" fill="#8B5A3C"/>
+        </svg>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About ForeverFab</span>
+        <h2>We care — about what goes on, and what stays off.</h2>
+        <p>ForeverFab started with a simple frustration: most anti-aging creams ask you to choose between visible results and a formula you can actually feel good about. Night Elixir is our answer — a firming, restorative cream developed without parabens or sulphates, made for the hours you're not paying attention.</p>
+        <p>Every jar is finished by hand and tested for how it performs over weeks of real, nightly use — not just under studio light.</p>
+        <div class="about-stats">
+          <div><strong>0</strong><span>Parabens &amp; Sulphates</span></div>
+          <div><strong>1</strong><span>Formula, Perfected</span></div>
+          <div><strong>8h+</strong><span>Overnight Repair Window</span></div>
+        </div>
+        <p class="founder-line">— Rithvik Sharma, <span>Founder, ForeverFab</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Questions about Night Elixir?</h2>
+          <p>Reach out for stockist enquiries, ingredient questions, or just to say hello — we read every message.</p>
+          <ul class="contact-list">
+            <li><span class="ci-label">Email</span><a href="mailto:sharmarithvik8@gmail.com">sharmarithvik8@gmail.com</a></li>
+            <li><span class="ci-label">Phone</span><a href="tel:+919465836867">+91 94658 36867</a></li>
+            <li><span class="ci-label">Studio</span><span>Ludhiana, Punjab</span></li>
+            <li><span class="ci-label">Hours</span><span>Mon–Sat, 10am–6pm</span></li>
+          </ul>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.25.07 1.62.07 4.81s-.01 3.56-.07 4.81c-.15 3.23-1.66 4.77-4.92 4.92-1.25.06-1.62.07-4.85.07s-3.6-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.25-.07-1.62-.07-4.81s.02-3.56.07-4.81c.15-3.23 1.67-4.77 4.92-4.92C8.4 2.2 8.8 2.2 12 2.2zm0 5.1a4.7 4.7 0 100 9.4 4.7 4.7 0 000-9.4zm0 7.75a3.05 3.05 0 110-6.1 3.05 3.05 0 010 6.1zm5.88-7.93a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.6h2.6l.4-3h-3v-1.9c0-.87.24-1.46 1.5-1.46h1.6V4.3c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.42-3.9 4.02v2.24H7.8v3h2.6V21h3.1z"/></svg></a>
+            <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.1c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1112 20.1zm4.5-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></svg></a>
+          </div>
+        </div>
+        <form id="contact-form">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you'd like to know"></textarea>
+          </div>
+          <button type="submit" class="btn btn-solid">Send Message</button>
+          <p class="form-note">This form is front-end only for now — connect it to an email service or backend to start receiving messages.</p>
+        </form>
+      </div>
+
+      <div class="foot-bottom">
+        <a href="#top" class="logo">
+          <span class="logo-text"><span class="name">ForeverFab</span></span>
+        </a>
+        <div class="foot-links">
+          <a href="#ritual">The Ritual</a>
+          <a href="#pillars">Ingredients</a>
+          <a href="#about">About</a>
+        </div>
+        <span>© 2026 ForeverFab. All rights reserved.</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      if (window.scrollY > 40) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      const original = btn.textContent;
+      btn.textContent = 'Message Sent';
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = original; btn.disabled = false; form.reset(); }, 2400);
+    });
+  </script>
+</body>
+</html>
